@@ -21,8 +21,8 @@ const CATALOGUE = {
      ------------------------------------------------------------------------ */
   boutons: {
     valider: ['Continuer', 'Continuer', 'Suivant', 'Oui', 'Bon', '…', '·'],
-    retour:  ['Retour', 'Retour', 'Précédent', 'Non', 'Hier', '…', '·'],
-    autre:   ['Autre option', 'Autre option', 'Autrement', 'Peut-être', 'Sinon', '…', '·']
+    retour:  ['Retour', 'Back', 'Précédent', 'Non', 'Hier', '…', '·'],
+    autre:   ['Autre option', 'Autres options', 'Autrement', 'Peut-être', 'Sinon', '…', '·']
   },
 
   /* Menu du bandeau (ses intitulés s'estompent aussi). */
@@ -46,11 +46,11 @@ const CATALOGUE = {
       regle: v => /(deux|trois|cinq|sept|onze|treize|dix-sept|dix-neuf|vingt-trois)/i.test(v)
     },
     motImaginaire: {
-      label: 'Mot de passe imaginaire (surtout pas un vrai !) : exactement cinq voyelles, et rien d’autre',
+      label: 'Mot de passe imaginaire : exactement cinq voyelles, et rien d’autre',
       regle: v => /^[aeiouy]{5}$/i.test(v)
     },
     questionSecrete: {
-      label: 'Question secrète : de quelle couleur est le cheval blanc d’Henri IV ?',
+      label: 'Question secrète : de quelle couleur est le cheval ?',
       regle: v => /blanc/i.test(v)
     },
     code: {
@@ -78,7 +78,7 @@ const CATALOGUE = {
       regle: v => /^(rouge|orange|jaune|vert|bleu|indigo|violet)$/i.test(v)
     },
     carreaux: {
-      label: 'Nombre de carrés de votre carte en chocolat (fictive) : un carré parfait',
+      label: 'Nombre de carrés de votre carte en chocolat : un carré parfait',
       regle: v => /^\d+$/.test(v) && Number.isInteger(Math.sqrt(Number(v)))
     },
     yaourt: {
@@ -439,10 +439,10 @@ const CATALOGUE = {
   cgu: [
     'Article 1. Le labyrinthe est fourni « tel quel », c’est-à-dire tel qu’il est, ce qui est déjà beaucoup.',
     'Article 2. L’utilisateur reconnaît qu’un couloir peut en cacher un autre, et que cet autre peut cacher le premier.',
-    'Article 3. Aucune donnée n’est collectée, transmise, vendue ou même regardée de travers. Ce que vous saisissez reste dans cet onglet, et disparaît avec lui.',
-    'Article 4. Le Minotaure n’est pas un employé du L@b-yrinthe. Toute ressemblance avec un taureau existant serait fortuite.',
+    'Article 3. Aucune donnée n’est collectée, transmise, vendue ou même regardée de travers.',
+    'Article 4. Le Minotaure n’est pas un employé du L@b-yrinthe.',
     'Article 5. La sortie, si elle existe, n’est pas couverte par la garantie.',
-    'Article 6. Les présentes conditions peuvent être modifiées à tout moment, y compris pendant que vous les lisez.',
+    'Article 6. Les présentes conditions peuvent être modifiées à tout moment, y compris maintenant.',
     'Article 7. En lisant cet article, vous acceptez l’article 7.',
     'Article 8. Il n’y a pas d’article 8.',
     'Article 9. Merci d’avoir tout lu. Personne ne le fait jamais. Vous pouvez continuer.'
