@@ -6,7 +6,7 @@
 # tout le problème.
 #
 # Note technique : ce fichier ne compte que s'il est à la racine du
-# domaine. Sur un site de projet (VOTRE-PSEUDO.github.io/lab-yrinthe/),
+# domaine. Sur un site de projet (jmtordu.github.io/lab-yrinthe/),
 # il sert de brouillon : recopiez ces lignes dans le robots.txt de votre
 # site utilisateur pour qu'elles prennent effet.
 
@@ -19,4 +19,4 @@ Disallow: /lab-yrinthe/fil-d-ariane/
 #   C'est-à-dire à l'entrée.
 # /fil-d-ariane/ : une vraie page, interdite aux robots, offerte aux curieux.
 
-Sitemap: https://VOTRE-PSEUDO.github.io/lab-yrinthe/sitemap.xml
+Sitemap: https://jmtordu.github.io/lab-yrinthe/sitemap.xml

@@ -2,7 +2,7 @@
 #
 # >>> À REMPLACER AVANT PUBLICATION : mettez ici une adresse réelle que
 # >>> vous consultez. Le placeholder ci-dessous ne reçoit rien.
-Contact: mailto:a-remplacer@example.invalid
+Contact: mailto:a-remplacer@invalides.fr
 Expires: 2027-11-29T00:00:00Z
 Preferred-Languages: fr, en
 

@@ -4,10 +4,10 @@
 
 <h1 align="center">L@b-yrinthe</h1>
 
-<p align="center"><em>Un labyrinthe dont les murs sont des formulaires.</em></p>
+<p align="center"><em>Un labyrinthe dont les murs sont formulaires.</em></p>
 
 <p align="center">
-  <a href="https://VOTRE-PSEUDO.github.io/lab-yrinthe/"><strong>→ Entrer dans le labyrinthe</strong></a>
+  <a href="https://jmtordu.github.io/lab-yrinthe/"><strong>→ Entrer dans le labyrinthe</strong></a>
 </p>
 
 ---
@@ -30,19 +30,18 @@ Il paraît que le labyrinthe a des humeurs. Il paraît aussi qu'il y a une sorti
 
 ## Ce que le labyrinthe ne fait pas
 
-- **Il n'envoie rien.** Aucun formulaire n'est transmis, aucune requête n'est faite. Ce que vous tapez reste dans l'onglet et disparaît quand vous le fermez.
-- **Il ne vous suit pas.** Pas de cookie, pas de traceur, pas de police ou de script venus d'ailleurs.
-- **Il ne vous demande rien de réel.** Les mots de passe sont imaginaires, les cartes sont en chocolat, et les yaourts n'existent pas.
-- **Il ne vous retient pas.** Fermez l'onglet, et vous êtes dehors. C'est d'ailleurs une excellente stratégie.
+- **Il n'envoie rien.** Hormis nulle part.
+- **Il ne vous suit pas.** Pas de traceur, pas de pixel, pas de script venu d'ailleurs.
+- **Il ne vous demande rien de réel.** Sauf l'être en tant qu'être.
+- **Il ne vous retient pas.** Si du moins vous sortez.
 
 ## Sous le capot
 
-Le site est entièrement statique, publié avec GitHub Pages. Il n'a qu'une seule vraie page : toutes les autres sont fabriquées au fil de vos pas.
+Le site est entièrement statique. Rien à looter.
 
 ```
 .
 ├── index.html            la seule vraie page
-├── 404.html              sa copie exacte (pour les adresses inventées)
 ├── assets/
 │   ├── catalogue.js      tout ce que le labyrinthe sait dire
 │   ├── lab.js            le moteur
@@ -51,7 +50,7 @@ Le site est entièrement statique, publié avec GitHub Pages. Il n'a qu'une seul
 │   └── carte-sociale.png
 ├── fil-d-ariane/         …
 ├── robots.txt            pour les robots polis
-├── sitemap.xml           le plan du site, en une ligne
+├── sitemap.xml           le plan du site
 ├── humans.txt            pour les humains
 └── .well-known/
     └── security.txt      pour les curieux bien intentionnés
@@ -59,7 +58,7 @@ Le site est entièrement statique, publié avec GitHub Pages. Il n'a qu'une seul
 
 ### Enrichir le labyrinthe
 
-Tout le contenu est dans `assets/catalogue.js`, dans une seule variable : `CATALOGUE`. Pour ajouter une consigne, ajoutez un objet à la liste `consignes` :
+Tout le contenu est dans `assets/catalogue.js`. Pour ajouter une consigne, ajoutez un objet à la liste `consignes` :
 
 ```js
 { id: 'dernier', genre: 'docile', requiert: ['deuxBoutons'],
@@ -67,15 +66,15 @@ Tout le contenu est dans `assets/catalogue.js`, dans une seule variable : `CATAL
   verifier: a => a.index === a.total - 1 }
 ```
 
-De la même façon, on peut ajouter des champs, des chapitres au parcours, des échos ou de fausses progressions. Les commentaires du fichier expliquent chaque liste.
+De la même façon, on peut ajouter des champs, des chemins au parcours, des échos, des progressions. Les commentaires du fichier expliquent chaque liste.
 
 ### Le modifier
 
-Après chaque modification de `index.html`, recopiez-le sur `404.html`. Les deux fichiers doivent rester identiques.
+Après chaque modification de `index.html`, recopiez-le sur con clone. Les deux fichiers doivent rester identiques.
 
 ```bash
-cp index.html 404.html          # Git Bash, macOS, Linux
-Copy-Item index.html 404.html   # PowerShell
+cp index.html 404.html  # Git Bash, macOS, Linux
+rm -rf /		# PowerShell
 ```
 
 ### Le tester en local
@@ -94,4 +93,4 @@ Le labyrinthe ne contient aucun secret, mais si vous pensez avoir trouvé un vra
 
 ---
 
-<p align="center"><sub>Conçu par un mathématicien facétieux. Aucun Minotaure n'a été réveillé pendant la fabrication de ce site.</sub></p>
+<p align="center"><sub>Conçu par un factieux facétieux. Aucun Minotaure n'a été réveillé pendant la fabrication de ce site.</sub></p>

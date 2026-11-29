@@ -1,7 +1,7 @@
 /* L'ÉQUIPE */
 Architecte : Dédale (absent, parti en vol)
-Conception et farces : le Matheux
-Complice technique : Claude
+Conception : Jean-Michel Tordu
+Réalisation technique : JS Cenbac
 Gardien : le Minotaure (endormi)
 
 /* REMERCIEMENTS */
@@ -10,7 +10,7 @@ Bernardo Recamán Santos, pour la façon de reculer.
 
 /* LE SITE */
 Langue : français
-Technologies : HTML, CSS, JavaScript, et beaucoup de patience
+Technologies : HTML, CSS, JavaScript, rien quoi
 Données collectées : aucune
 Cookies : aucun (pas même au chocolat)
 
