@@ -70,7 +70,7 @@ De la même façon, on peut ajouter des champs, des chemins au parcours, des éc
 
 ### Le modifier
 
-Après chaque modification de `index.html`, recopiez-le sur con clone. Les deux fichiers doivent rester identiques.
+Après chaque modification de `index.html`, recopiez-le sur son clone. Les deux fichiers doivent rester identiques.
 
 ```bash
 cp index.html 404.html  # Git Bash, macOS, Linux
