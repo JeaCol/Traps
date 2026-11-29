@@ -1,7 +1,7 @@
 /* ==========================================================================
    L@b-yrinthe — le moteur
    --------------------------------------------------------------------------
-   Une seule vraie page. Chaque pas fabrique la suivante à partir d'une
+   Une vraie page. Chaque pas fabrique la suivante à partir d'une
    graine (tirée à l'ouverture de l'onglet) et du numéro du pas. Rien ne
    quitte le navigateur : pas de serveur, pas de cookie, pas de requête.
 

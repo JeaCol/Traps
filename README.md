@@ -14,7 +14,7 @@
 
 ## L'idée
 
-Vous arrivez devant une porte de labyrinthe. Vous entrez. On vous propose de choisir une expérience, de créer un compte, de compléter votre profil, de régler vos préférences, de choisir une formule, de payer zéro euro en carrés de chocolat, de contacter le service client, de donner votre avis…
+Vous arrivez devant une porte de labyrinthe. Vous entrez. On vous propose de choisir une expérience, de créer un compte, de compléter votre profil, de régler vos préférences, de choisir une formule, de payer à crédit, de contacter le service client, de donner votre avis…
 
 Chaque page est une interface parfaitement ordinaire. Chaque page a une consigne parfaitement claire. Et pourtant, vous ne sortez pas.
 
