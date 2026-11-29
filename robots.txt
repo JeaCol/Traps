@@ -1,0 +1,22 @@
+# robots.txt du L@b-yrinthe
+#
+# Chers robots : bienvenue. Tout est ouvert, sauf deux portes.
+# Chers humains qui lisez ce fichier : ces interdictions ne s'adressent
+# qu'aux robots. Vous, vous faites ce que vous voulez. C'est d'ailleurs
+# tout le problème.
+#
+# Note technique : ce fichier ne compte que s'il est à la racine du
+# domaine. Sur un site de projet (VOTRE-PSEUDO.github.io/lab-yrinthe/),
+# il sert de brouillon : recopiez ces lignes dans le robots.txt de votre
+# site utilisateur pour qu'elles prennent effet.
+
+User-agent: *
+Disallow: /lab-yrinthe/sortie
+Disallow: /lab-yrinthe/fil-d-ariane/
+
+# /sortie : il n'y a pas de sortie, les robots n'ont donc rien à y faire.
+#   Indice pour humain : la sortie mène exactement là où vous pensez.
+#   C'est-à-dire à l'entrée.
+# /fil-d-ariane/ : une vraie page, interdite aux robots, offerte aux curieux.
+
+Sitemap: https://VOTRE-PSEUDO.github.io/lab-yrinthe/sitemap.xml

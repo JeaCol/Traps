@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plan du labyrinthe. Spoiler : il tient en une ligne. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://VOTRE-PSEUDO.github.io/lab-yrinthe/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
+  <!--
+  <url><loc>https://VOTRE-PSEUDO.github.io/lab-yrinthe/sortie</loc></url>
+  Retirée : on ne met pas sur un plan ce qui n'existe pas.
+  (Et pourtant, essayez-la. Elle vous accueillera.)
+  -->
+</urlset>

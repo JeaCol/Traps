@@ -1,0 +1,12 @@
+# security.txt du L@b-yrinthe (RFC 9116)
+#
+# >>> À REMPLACER AVANT PUBLICATION : mettez ici une adresse réelle que
+# >>> vous consultez. Le placeholder ci-dessous ne reçoit rien.
+Contact: mailto:a-remplacer@example.invalid
+Expires: 2027-11-29T00:00:00Z
+Preferred-Languages: fr, en
+
+# Indice : il n'y a ici aucune faille, seulement des murs.
+# Si vous en trouvez une, c'est donc une porte. Prévenez-nous :
+# nous la murerons avec tendresse, et vous serez remercié(e)
+# dans humans.txt.

@@ -1,0 +1,21 @@
+/* L'ÉQUIPE */
+Architecte : Dédale (absent, parti en vol)
+Conception et farces : le Matheux
+Complice technique : Claude
+Gardien : le Minotaure (endormi)
+
+/* REMERCIEMENTS */
+Ariane, pour le fil.
+Bernardo Recamán Santos, pour la façon de reculer.
+
+/* LE SITE */
+Langue : français
+Technologies : HTML, CSS, JavaScript, et beaucoup de patience
+Données collectées : aucune
+Cookies : aucun (pas même au chocolat)
+
+/* DEVINETTE */
+Je suis un couloir qui ne mène qu'à moi-même,
+on me suit en reculant, on me perd en avançant.
+Je suis écrite à la fin de chaque adresse.
+Qui suis-je ?
