@@ -113,7 +113,7 @@ const CATALOGUE = {
      - 'absurde'        : pénible, mais réalisable ;
      - 'contradictoire' : irréalisable (verifier renvoie null).
      requiert : ce que la page doit contenir pour que la consigne ait un sens
-       ('champs', 'cases', 'radios', 'radiosImpair', 'vert', 'bleu', 'gris',
+       ('champs', 'cases', 'radios', 'radiosImpair', 'vert', 'rouge', 'ocre',
         'deuxBoutons').
      prepare(page) : facultatif, modifie la page avant l'affichage.
      verifier(a) : reçoit l'action du visiteur (voir lab.js, releverAction)
@@ -127,9 +127,9 @@ const CATALOGUE = {
     { id: 'vert', genre: 'docile', requiert: ['vert'],
       texte: 'Cliquez sur le bouton vert.',
       verifier: a => a.couleur === 'vert' },
-    { id: 'bleu', genre: 'docile', requiert: ['bleu'],
-      texte: 'Pour continuer, utilisez le bouton bleu.',
-      verifier: a => a.couleur === 'bleu' },
+    { id: 'rouge', genre: 'docile', requiert: ['rouge'],
+      texte: 'Pour continuer, utilisez le bouton rouge.',
+      verifier: a => a.couleur === 'rouge' },
     { id: 'droite', genre: 'docile', requiert: ['deuxBoutons'],
       texte: 'Utilisez le bouton le plus à droite.',
       verifier: a => a.role !== 'menu' && a.index === a.total - 1 },
@@ -157,9 +157,9 @@ const CATALOGUE = {
       verifier: a => a.role === 'menu' },
 
     // — absurdes —
-    { id: 'gris', genre: 'absurde', requiert: ['gris'],
-      texte: 'Cliquez sur le bouton gris, avec conviction.',
-      verifier: a => a.couleur === 'gris' },
+    { id: 'ocre', genre: 'absurde', requiert: ['ocre'],
+      texte: 'Cliquez sur le bouton ocre, avec conviction.',
+      verifier: a => a.couleur === 'ocre' },
     { id: 'court', genre: 'absurde', requiert: ['deuxBoutons'],
       texte: 'Cliquez sur le bouton dont l’intitulé est le plus court.',
       verifier: a => a.role !== 'menu' && a.libelle.length === Math.min(...a.libelles.map(l => l.length)) },
@@ -205,8 +205,8 @@ const CATALOGUE = {
     { id: 'cocherDecocher', genre: 'contradictoire', requiert: ['cases'],
       texte: 'Cochez chaque case, sauf si vous l’avez cochée.',
       verifier: () => null },
-    { id: 'bleuVert', genre: 'contradictoire', requiert: ['vert'],
-      texte: 'Cliquez sur le bouton bleu. Aujourd’hui, le bouton bleu est vert. Mais pas celui-là.',
+    { id: 'rougeVert', genre: 'contradictoire', requiert: ['vert'],
+      texte: 'Cliquez sur le bouton rouge. Aujourd’hui, le bouton rouge est vert. Mais pas celui-là.',
       verifier: () => null },
     { id: 'ignorer', genre: 'contradictoire', requiert: [],
       texte: 'Ignorez cette consigne.',
@@ -228,7 +228,7 @@ const CATALOGUE = {
     radios: [{ nom: 'experience', legende: 'Expérience', options: ['Promenade (débutant)', 'Exploration (intermédiaire)', 'Minotaure (expert)'] }],
     boutons: [
       { role: 'valider', texte: 'Commencer l’aventure', couleur: 'vert' },
-      { role: 'autre', texte: 'Se connecter', couleur: 'bleu' }
+      { role: 'autre', texte: 'Se connecter', couleur: 'rouge' }
     ],
     consigne: { id: 'experience', genre: 'docile', requiert: [],
       texte: 'Choisissez une expérience, ou connectez-vous avec votre pseudonyme.',

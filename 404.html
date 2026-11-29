@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>L@b-yrinthe</title>
 <meta name="description" content="L@b-yrinthe, un labyrinthe à parcourir dans votre navigateur. Entrez, suivez les consignes, gardez votre calme.">
-<meta name="theme-color" content="#2F8F4E">
+<meta name="theme-color" content="#6F9E90">
 <meta name="x-minotaure" content="endormi (ne pas réveiller)">
 <meta name="x-sortie" content="aucune ; consulter la croix">
 <meta name="x-plan" content="voir le logo : lui, il a une solution">
@@ -65,44 +65,44 @@
   <section class="accueil" aria-labelledby="titre-accueil">
     <svg class="porte" viewBox="0 0 640 400" role="img" aria-labelledby="porte-titre porte-desc">
       <title id="porte-titre">L'entrée du labyrinthe</title>
-      <desc id="porte-desc">Une arche de pierre rose s'ouvre entre deux hautes haies vertes, sous un ciel bleu et un soleil jaune. Un chemin de sable entre sous l'arche, puis tourne à droite et disparaît. Un panneau indique : Entrée.</desc>
+      <desc id="porte-desc">Une arche de pierre rose s'ouvre entre deux hautes haies vertes, sous un ciel bleu et un soleil jaune. Un chemin de sable entre sous l'arche, puis tourne à droite et disparaît.</desc>
       <defs>
         <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#9FD8FF"/>
-          <stop offset="1" stop-color="#E6F6FF"/>
+          <stop offset="0" class="ciel-haut" stop-color="#9FD8FF"/>
+          <stop offset="1" class="ciel-bas" stop-color="#E6F6FF"/>
         </linearGradient>
         <linearGradient id="couloir" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1F6B3A"/>
-          <stop offset="1" stop-color="#2F8F4E"/>
+          <stop offset="0" class="couloir-haut" stop-color="#1F6B3A"/>
+          <stop offset="1" class="couloir-bas" stop-color="#2F8F4E"/>
         </linearGradient>
         <pattern id="feuillage" width="28" height="28" patternUnits="userSpaceOnUse">
-          <rect width="28" height="28" fill="#2F8F4E"/>
-          <circle cx="7" cy="7" r="6" fill="#3BA35C"/>
-          <circle cx="21" cy="19" r="7" fill="#3BA35C"/>
-          <circle cx="22" cy="5" r="3" fill="#287A43"/>
-          <circle cx="6" cy="22" r="3" fill="#287A43"/>
+          <rect class="haie" width="28" height="28" fill="#2F8F4E"/>
+          <circle class="feuille-claire" cx="7" cy="7" r="6" fill="#3BA35C"/>
+          <circle class="feuille-claire" cx="21" cy="19" r="7" fill="#3BA35C"/>
+          <circle class="feuille-sombre" cx="22" cy="5" r="3" fill="#287A43"/>
+          <circle class="feuille-sombre" cx="6" cy="22" r="3" fill="#287A43"/>
         </pattern>
       </defs>
-      <!-- Le ciel, le soleil (#DEDA1E : lis-le à voix haute) -->
+      <!-- Le ciel, le soleil (#DEDA1E : lis-le à voix haute. Puis regarde la couleur qu'il a vraiment.) -->
       <rect width="640" height="400" fill="url(#ciel)"/>
-      <circle cx="540" cy="72" r="38" fill="#DEDA1E"/>
-      <circle cx="540" cy="72" r="52" fill="#DEDA1E" opacity="0.25"/>
-      <g fill="#FFFFFF" opacity="0.9">
+      <circle class="soleil" cx="540" cy="72" r="38" fill="#DEDA1E"/>
+      <circle class="halo" cx="540" cy="72" r="52" fill="#DEDA1E" opacity="0.25"/>
+      <g class="nuage" fill="#FFFFFF" opacity="0.9">
         <ellipse cx="120" cy="70" rx="46" ry="14"/>
         <ellipse cx="150" cy="60" rx="30" ry="14"/>
         <ellipse cx="380" cy="48" rx="36" ry="10"/>
       </g>
       <!-- Le sol -->
-      <rect y="300" width="640" height="100" fill="#A8D98A"/>
+      <rect class="sol" y="300" width="640" height="100" fill="#A8D98A"/>
       <!-- Les haies -->
       <rect x="0" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
       <rect x="390" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
       <!-- Le couloir, au fond de l'arche -->
       <rect x="250" y="150" width="140" height="160" fill="url(#couloir)"/>
-      <path d="M296 310 L310 232 H372 V258 H330 L344 310 Z" fill="#F3E3B5" opacity="0.55"/>
+      <path d="M296 310 L310 232 H372 V258 H330 L344 310 Z" class="reflet" fill="#F3E3B5" opacity="0.55"/>
       <!-- L'arche (#FACADE, évidemment) -->
-      <path d="M236 310 V170 A84 84 0 0 1 404 170 V310 H384 V172 A64 64 0 0 0 256 172 V310 Z" fill="#FACADE" stroke="#D9A7B6" stroke-width="2"/>
-      <g stroke="#D9A7B6" stroke-width="2">
+      <path d="M236 310 V170 A84 84 0 0 1 404 170 V310 H384 V172 A64 64 0 0 0 256 172 V310 Z" class="arche" fill="#FACADE" stroke="#D9A7B6" stroke-width="2"/>
+      <g class="joints" stroke="#D9A7B6" stroke-width="2">
         <line x1="236" y1="210" x2="256" y2="210"/>
         <line x1="236" y1="260" x2="256" y2="260"/>
         <line x1="384" y1="210" x2="404" y2="210"/>
@@ -110,15 +110,15 @@
         <line x1="320" y1="86" x2="320" y2="108"/>
       </g>
       <!-- Le chemin -->
-      <path d="M256 310 H384 L470 400 H170 Z" fill="#F3E3B5"/>
-      <!-- Le panneau -->
-      <rect x="474" y="268" width="8" height="70" fill="#8A6A3A"/>
-      <rect x="436" y="246" width="96" height="34" rx="6" fill="#FFF7DD" stroke="#8A6A3A" stroke-width="3"/>
-      <text x="484" y="269" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#5A4420">ENTRÉE</text>
-      <!-- Au dos du panneau, il est écrit SORTIE. Mais personne ne voit jamais le dos d'un panneau. -->
+      <path class="chemin" d="M256 310 H384 L470 400 H170 Z" fill="#F3E3B5"/>
+      <!-- Le panneau
+      <rect class="poteau" x="474" y="268" width="8" height="70" fill="#8A6A3A"/>
+      <rect class="pancarte" x="436" y="246" width="96" height="34" rx="6" fill="#FFF7DD" stroke="#8A6A3A" stroke-width="3"/>
+      <text class="inscription" x="484" y="269" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#5A4420">ENTRÉE</text>
+      Au dos du panneau, il est écrit SORTIE. Mais personne ne voit jamais le dos d'un panneau. -->
     </svg>
     <h1 id="titre-accueil">Bienvenue dans le L@b-yrinthe</h1>
-    <p class="chapeau">Un labyrinthe à parcourir sans carte ni boussole. Suivez les consignes, gardez votre calme, et la sortie viendra à vous.</p>
+    <p class="chapeau">Un labyrinthe à parcourir sans carte ni boussole.<br>Suivez les consignes, gardez votre calme, et la sortie viendra à vous.<br>Ou pas.</p>
     <button type="button" class="btn vert grand" data-role="valider" data-cle="entrer">Entrer dans le labyrinthe</button>
     <p class="petit">Durée estimée du parcours : entre trois minutes et toujours.</p>
     <noscript>
@@ -128,7 +128,7 @@
 </main>
 
 <footer class="pied">
-  <p>L@b-yrinthe · aucune donnée ne quitte votre navigateur · pas de cookie, pas de traceur</p>
+  <p>L@b-yrinthe · aucune donnée ne quitte votre navigateur · rien, ni personne</p>
 </footer>
 </body>
 </html>

@@ -3,132 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L@b-yrinthe</title>
-<meta name="description" content="L@b-yrinthe, un labyrinthe à parcourir dans votre navigateur. Entrez, suivez les consignes, gardez votre calme.">
-<meta name="theme-color" content="#2F8F4E">
-<meta name="x-minotaure" content="endormi (ne pas réveiller)">
-<meta name="x-sortie" content="aucune ; consulter la croix">
-<meta name="x-plan" content="voir le logo : lui, il a une solution">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "L@b-yrinthe",
-  "inLanguage": "fr",
-  "genre": "Jeu de labyrinthe",
-  "description": "Un labyrinthe dont les murs sont des formulaires. Le plan tient dans un logo ; la sortie, dans une croix."
-}
-</script>
+<meta name="robots" content="noindex">
+<title>Le fil d'Ariane · L@b-yrinthe</title>
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
 <!--
-  Cher lecteur de source,
-
-  Tu as fait ce que font les gens bien : avant de te perdre, tu as demandé
-  le plan. Le voici, en entier : cette page. Il n'y en a pas d'autre, sauf
-  l'autre, le clone homéomorphe.
-
-  Rien de ce que tu tapes ne quitte ton navigateur. Tu peux vérifier :
-  il n'y a ni formulaire envoyé, ni cookie, ni requête. Le labyrinthe est
-  bavard, mais il ne répète rien à personne.
-
-  JM Tordu
+  Tu as lu le robots.txt, et tu es venu(e) quand même.
+  Les robots polis ne sont pas entrés. Toi, tu n'es pas un robot,
+  ou alors un robot impoli. Dans les deux cas : bienvenue.
 -->
-<script>
-  /* Avant le premier pixel : rétablir la lumière de la partie en cours. */
-  try {
-    var f = JSON.parse(sessionStorage.getItem('lab.fil'));
-    if (f) {
-      document.documentElement.style.setProperty('--crepuscule', Math.pow((100 - f.humeur) / 100, 1.15).toFixed(4));
-      if (f.fin) document.documentElement.className = 'nuit';
-      else if (f.pas > 0) document.documentElement.className = 'en-route';
-    }
-  } catch (e) { /* stockage indisponible : on repart de zéro */ }
-</script>
-<script src="assets/catalogue.js" defer></script>
-<script src="assets/lab.js" defer></script>
 </head>
 <body>
 <header class="bandeau">
-  <a class="marque" href="./" data-role="menu" data-cle="marque"><img src="assets/logo.svg" alt="Logo : un petit labyrinthe vu d'en haut" width="40" height="40"><span>L@b-yrinthe</span></a>
-  <nav aria-label="Menu principal">
+  <a class="marque" href="../"><img src="../assets/logo.svg" alt="Logo : un petit labyrinthe vu d'en haut" width="40" height="40"><span>L@b-yrinthe</span></a>
+  <nav aria-label="Fil d'Ariane">
     <ul id="menu">
-      <li><a href="./" data-role="menu" data-cle="menu-0">Accueil</a></li>
-      <li><a href="./" data-role="menu" data-cle="menu-1">Mon espace</a></li>
-      <li><a href="./" data-role="menu" data-cle="menu-2">Aide</a></li>
-      <li><a href="./" data-role="menu" data-cle="menu-3">Plan du site</a></li>
+      <li><a href="../">Accueil</a></li>
+      <li>› Labyrinthe</li>
+      <li>› Couloir</li>
+      <li>› Couloir</li>
+      <li>› Ici</li>
     </ul>
   </nav>
 </header>
 
-<main id="scene">
-  <section class="accueil" aria-labelledby="titre-accueil">
-    <svg class="porte" viewBox="0 0 640 400" role="img" aria-labelledby="porte-titre porte-desc">
-      <title id="porte-titre">L'entrée du labyrinthe</title>
-      <desc id="porte-desc">Une arche de pierre rose s'ouvre entre deux hautes haies vertes, sous un ciel bleu et un soleil jaune. Un chemin de sable entre sous l'arche, puis tourne à droite et disparaît.</desc>
-      <defs>
-        <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#9FD8FF"/>
-          <stop offset="1" stop-color="#E6F6FF"/>
-        </linearGradient>
-        <linearGradient id="couloir" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#1F6B3A"/>
-          <stop offset="1" stop-color="#2F8F4E"/>
-        </linearGradient>
-        <pattern id="feuillage" width="28" height="28" patternUnits="userSpaceOnUse">
-          <rect width="28" height="28" fill="#2F8F4E"/>
-          <circle cx="7" cy="7" r="6" fill="#3BA35C"/>
-          <circle cx="21" cy="19" r="7" fill="#3BA35C"/>
-          <circle cx="22" cy="5" r="3" fill="#287A43"/>
-          <circle cx="6" cy="22" r="3" fill="#287A43"/>
-        </pattern>
-      </defs>
-      <!-- Le ciel, le soleil (#DEDA1E : lis-le à voix haute) -->
-      <rect width="640" height="400" fill="url(#ciel)"/>
-      <circle cx="540" cy="72" r="38" fill="#DEDA1E"/>
-      <circle cx="540" cy="72" r="52" fill="#DEDA1E" opacity="0.25"/>
-      <g fill="#FFFFFF" opacity="0.9">
-        <ellipse cx="120" cy="70" rx="46" ry="14"/>
-        <ellipse cx="150" cy="60" rx="30" ry="14"/>
-        <ellipse cx="380" cy="48" rx="36" ry="10"/>
-      </g>
-      <!-- Le sol -->
-      <rect y="300" width="640" height="100" fill="#A8D98A"/>
-      <!-- Les haies -->
-      <rect x="0" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
-      <rect x="390" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
-      <!-- Le couloir, au fond de l'arche -->
-      <rect x="250" y="150" width="140" height="160" fill="url(#couloir)"/>
-      <path d="M296 310 L310 232 H372 V258 H330 L344 310 Z" fill="#F3E3B5" opacity="0.55"/>
-      <!-- L'arche (#FACADE, évidemment) -->
-      <path d="M236 310 V170 A84 84 0 0 1 404 170 V310 H384 V172 A64 64 0 0 0 256 172 V310 Z" fill="#FACADE" stroke="#D9A7B6" stroke-width="2"/>
-      <g stroke="#D9A7B6" stroke-width="2">
-        <line x1="236" y1="210" x2="256" y2="210"/>
-        <line x1="236" y1="260" x2="256" y2="260"/>
-        <line x1="384" y1="210" x2="404" y2="210"/>
-        <line x1="384" y1="260" x2="404" y2="260"/>
-        <line x1="320" y1="86" x2="320" y2="108"/>
-      </g>
-      <!-- Le chemin -->
-      <path d="M256 310 H384 L470 400 H170 Z" fill="#F3E3B5"/>
-      <!-- Le panneau
-      <rect x="474" y="268" width="8" height="70" fill="#8A6A3A"/>
-      <rect x="436" y="246" width="96" height="34" rx="6" fill="#FFF7DD" stroke="#8A6A3A" stroke-width="3"/>
-      <text x="484" y="269" text-anchor="middle" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#5A4420">ENTRÉE</text>
-      Au dos du panneau, il est écrit SORTIE. Mais personne ne voit jamais le dos d'un panneau. -->
-    </svg>
-    <h1 id="titre-accueil">Bienvenue dans le L@b-yrinthe</h1>
-    <p class="chapeau">Un labyrinthe à parcourir sans carte ni boussole.<br>Suivez les consignes, gardez votre calme, et la sortie viendra à vous.<br>Ou pas.</p>
-    <button type="button" class="btn vert grand" data-role="valider" data-cle="entrer">Entrer dans le labyrinthe</button>
-    <p class="petit">Durée estimée du parcours : entre trois minutes et toujours.</p>
-    <noscript>
-      <p class="chapeau">Ce labyrinthe s'ouvre avec JavaScript. Sans lui, vous êtes resté(e) dehors : c'est la seule sortie connue. Félicitations.</p>
-    </noscript>
+<main>
+  <section class="page" aria-labelledby="titre">
+    <p class="entete">Page interdite aux robots par robots.txt</p>
+    <h1 id="titre">Le fil d'Ariane</h1>
+    <p class="chapeau">En français, le « fil d'Ariane » est la petite suite de liens en haut d'une page web, qui rappelle d'où l'on vient. Les anglophones disent <i lang="en">breadcrumb</i>, des miettes de pain : ils ont choisi Hansel et Gretel, nous avons choisi Thésée. Les oiseaux ont mangé les miettes ; le fil, lui, a tenu.</p>
+    <p class="consigne"><strong>Ce que vous pouvez savoir :</strong> le labyrinthe n'a pas de fil d'Ariane. Chaque page y est fabriquée au moment où vous y arrivez, et oubliée dès que vous la quittez. Reculer n'y défait rien : reculer y est un pas comme un autre.</p>
+    <p>Une confidence, puisque vous êtes venu(e) jusqu'ici. Le labyrinthe ne note pas les réponses. Mais il remarque les manières. Ceux qui le traversent calmement voient le jour plus longtemps.</p>
+    <p>Une devinette, pour la route. Une suite commence à zéro. À chaque pas <var>n</var>, elle recule de <var>n</var> si elle le peut sans repasser par un endroit déjà visité, et sinon elle avance de <var>n</var>. Elle donne 0, 1, 3, 6, 2, 7, 13, 20, 12, 21, 11, 22, 10… Où l'avez-vous déjà croisée ?</p>
+    <p class="petit">Indice : regardez la fin de l'adresse, dans la barre de votre navigateur, pendant que vous êtes perdu(e).</p>
+    <div class="actions">
+      <a class="btn vert" href="../">Retourner au labyrinthe</a>
+    </div>
   </section>
 </main>
-
-<footer class="pied">
-  <p>L@b-yrinthe · aucune donnée ne quitte votre navigateur · rien, ni personne</p>
-</footer>
 </body>
 </html>

@@ -83,7 +83,11 @@
     catch (e) { return Math.floor(Math.random() * 4294967296); }
   }
 
-  let fil = lire('sessionStorage', CLE_FIL);
+  /* On n'entre qu'une fois par la porte : le labyrinthe s'ouvre dans un
+     nouvel onglet, qui n'a pas de passé. Derrière soi, il n'y a rien. */
+  const MARQUE_PORTE = '#porte';
+  const parLaPorte = location.hash === MARQUE_PORTE;
+  let fil = parLaPorte ? null : lire('sessionStorage', CLE_FIL);
   const nouveau = !fil;
   if (nouveau) {
     fil = { graine: nouvelleGraine(), pas: 0, humeur: 100, saisies: {}, vus: [], dociles: 0, fin: false,
@@ -147,8 +151,8 @@
     radios: p => Boolean(p.radios),
     radiosImpair: p => Boolean(p.radios) && p.radios.options.length % 2 === 1,
     vert: p => p.boutons.some(b => b.couleur === 'vert'),
-    bleu: p => p.boutons.some(b => b.couleur === 'bleu'),
-    gris: p => p.boutons.some(b => b.couleur === 'gris'),
+    rouge: p => p.boutons.some(b => b.couleur === 'rouge'),
+    ocre: p => p.boutons.some(b => b.couleur === 'ocre'),
     deuxBoutons: p => p.boutons.length >= 2
   };
 
@@ -193,7 +197,7 @@
     if (chap.radios) p.radios = tirer(rng, chap.radios);
     if (chap.liens) p.liens = melanger(rng, chap.liens);
 
-    const couleurs = ['vert', 'bleu', 'gris'];
+    const couleurs = ['vert', 'rouge', 'ocre'];
     p.boutons = chap.boutons.map(b => Object.assign({}, b, { couleur: b.couleur || tirer(rng, couleurs) }));
     if (pas > 3 && rng() < 0.5) p.boutons = melanger(rng, p.boutons);
 
@@ -420,8 +424,18 @@
     rendre(p);
   }
 
+  /* Franchir la porte : ouvrir la suite dans un nouvel onglet. Si le
+     navigateur refuse, on entre ici même, tant pis pour l'historique. */
+  function franchirLaPorte() {
+    const url = fil.base + C.choix.slugs[0] + '-' + suiteDeRecaman(1) + MARQUE_PORTE;
+    const onglet = window.open(url, '_blank');
+    if (onglet) { try { onglet.opener = null; } catch (e) { /* déjà seul */ } return; }
+    avancer(null, 'push');
+  }
+
   function agir(cible) {
     const role = cible.dataset.role;
+    if (fil.pas === 0 && !parLaPorte) { franchirLaPorte(); return; }
     if (role === 'inerte') {
       const zone = document.querySelector('.reponse-inerte');
       if (zone && page) zone.textContent = page.spec.inerte.message;
@@ -495,11 +509,13 @@
 
   if (nouveau) {
     sauver();
-    noterDansLeCarnet('visite');
+    if (!parLaPorte) noterDansLeCarnet('visite');  // l'onglet de la porte a déjà compté
   }
   lemmeDuCrepuscule();
 
-  if (fil.fin) {
+  if (parLaPorte) {
+    avancer(null, 'replace');  // le premier pas, sans passé
+  } else if (fil.fin) {
     laNuit();
   } else if (fil.pas === 0) {
     nouvellePage(null);        // l'accueil est déjà dans le HTML
