@@ -85,8 +85,8 @@
       </defs>
       <!-- Le ciel, le soleil (#DEDA1E : lis-le à voix haute. Puis regarde la couleur qu'il a vraiment.) -->
       <rect width="640" height="400" fill="url(#ciel)"/>
-      <circle class="soleil" cx="540" cy="72" r="38" fill="#DEDA1E"/>
-      <circle class="halo" cx="540" cy="72" r="52" fill="#DEDA1E" opacity="0.25"/>
+      <!-- circle class="soleil" cx="540" cy="72" r="38" fill="#DEDA1E"/ -->
+      <!-- circle class="halo" cx="540" cy="72" r="52" fill="#DEDA1E" opacity="0.25"/ -->
       <g class="nuage" fill="#FFFFFF" opacity="0.9">
         <ellipse cx="120" cy="70" rx="46" ry="14"/>
         <ellipse cx="150" cy="60" rx="30" ry="14"/>
@@ -97,9 +97,9 @@
       <!-- Les haies -->
       <rect x="0" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
       <rect x="390" y="120" width="250" height="190" rx="18" fill="url(#feuillage)"/>
-      <!-- Le couloir, au fond de l'arche -->
+      <!-- Le couloir, au fond de l'arche
       <rect x="250" y="150" width="140" height="160" fill="url(#couloir)"/>
-      <path d="M296 310 L310 232 H372 V258 H330 L344 310 Z" class="reflet" fill="#F3E3B5" opacity="0.55"/>
+      <path d="M296 310 L310 232 H372 V258 H330 L344 310 Z" class="reflet" fill="#F3E3B5" opacity="0.55"/ -->
       <!-- L'arche (#FACADE, évidemment) -->
       <path d="M236 310 V170 A84 84 0 0 1 404 170 V310 H384 V172 A64 64 0 0 0 256 172 V310 Z" class="arche" fill="#FACADE" stroke="#D9A7B6" stroke-width="2"/>
       <g class="joints" stroke="#D9A7B6" stroke-width="2">
@@ -118,7 +118,7 @@
       Au dos du panneau, il est écrit SORTIE. Mais personne ne voit jamais le dos d'un panneau. -->
     </svg>
     <h1 id="titre-accueil">Bienvenue dans le L@b-yrinthe</h1>
-    <p class="chapeau">Un labyrinthe à parcourir sans carte ni boussole.<br>Suivez les consignes, gardez votre calme, et la sortie viendra à vous.<br>Ou pas.</p>
+    <p class="chapeau">Un labyrinthe à parcourir sans carte ni boussole.<br>Suivez les consignes, gardez votre calme,<br>et la sortie viendra à vous.<br>Ou pas.</p>
     <button type="button" class="btn vert grand" data-role="valider" data-cle="entrer">Entrer dans le labyrinthe</button>
     <p class="petit">Durée estimée du parcours : entre trois minutes et toujours.</p>
     <noscript>
