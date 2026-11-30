@@ -25,13 +25,15 @@
   --sauge-jour: #6F9E90;   --sauge-nuit: #2D4A2B;   /* eau de vase       */
   --brun-jour:  #59352B;   --brun-nuit:  #120605;   /* presque rien      */
 
-  /* Chaque couleur a sa fenêtre : avant, elle dort ; après, elle a changé. */
-  --p-rouge: clamp(0, calc(var(--crepuscule) / 0.60), 1);
-  --p-creme: clamp(0, calc((var(--crepuscule) - 0.05) / 0.95), 1);
-  --p-sable: clamp(0, calc((var(--crepuscule) - 0.08) / 0.67), 1);
-  --p-sauge: clamp(0, calc((var(--crepuscule) - 0.15) / 0.70), 1);
-  --p-ocre:  clamp(0, calc((var(--crepuscule) - 0.25) / 0.65), 1);
-  --p-brun:  clamp(0, calc((var(--crepuscule) - 0.35) / 0.65), 1);
+  /* Toutes les couleurs se mettent en route dès la première ombre, mais
+     chacune à son pas : le rouge arrive au bout le premier (à 0,70),
+     la crème la dernière (à 1). */
+  --p-rouge: clamp(0, calc(var(--crepuscule) / 0.70), 1);
+  --p-sable: clamp(0, calc(var(--crepuscule) / 0.80), 1);
+  --p-sauge: clamp(0, calc(var(--crepuscule) / 0.85), 1);
+  --p-ocre:  clamp(0, calc(var(--crepuscule) / 0.90), 1);
+  --p-brun:  clamp(0, calc(var(--crepuscule) / 0.95), 1);
+  --p-creme: clamp(0, var(--crepuscule), 1);
 
   --rouge: color-mix(in oklab, var(--rouge-jour), var(--rouge-nuit) calc(var(--p-rouge) * 100%));
   --ocre:  color-mix(in oklab, var(--ocre-jour),  var(--ocre-nuit)  calc(var(--p-ocre)  * 100%));

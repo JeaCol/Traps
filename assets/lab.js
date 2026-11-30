@@ -18,15 +18,18 @@
 
   /* Ce que coûte chaque geste, sur une humeur de 100. */
   const COUTS = {
-    rafraichir: 9,     // le plus lourd : on recharge, on s'impatiente
-    precedent: 7,      // on veut revenir en arrière
-    repete: 5,         // on martèle le même bouton
-    frenetique: 4,     // plusieurs clics par seconde
-    agitee: 3,         // la souris tremble
-    desobeissance: 2.5,// on n'a pas fait ce qui était demandé, calmement
-    saisie: 1,         // une saisie non conforme (au plus 2 par page)
-    contradiction: 1   // une consigne impossible : on paie quoi qu'on fasse
+    rafraichir: 18,    // le plus lourd : on recharge, on s'impatiente
+    precedent: 14,     // on veut revenir en arrière
+    repete: 10,        // on martèle le même bouton
+    frenetique: 8,     // plusieurs clics par seconde
+    agitee: 6,         // la souris tremble
+    desobeissance: 5,  // on n'a pas fait ce qui était demandé, calmement
+    saisie: 2,         // une saisie non conforme (au plus 2 par page)
+    contradiction: 2   // une consigne impossible : on paie quoi qu'on fasse
   };
+  /* L'ombre suit l'humeur, mais jamais de plus de ce pas d'une page à
+     l'autre : la nuit avance à pas comptés, sans à-coups. */
+  const OMBRE_PAR_PAGE = 0.18;
   const INERTIE_MS = 400;  // juste après un changement de page, un clic est absorbé
 
   /* ---------------------------------------------------------------- outils */
@@ -90,7 +93,7 @@
   let fil = parLaPorte ? null : lire('sessionStorage', CLE_FIL);
   const nouveau = !fil;
   if (nouveau) {
-    fil = { graine: nouvelleGraine(), pas: 0, humeur: 100, saisies: {}, vus: [], dociles: 0, fin: false,
+    fil = { graine: nouvelleGraine(), pas: 0, humeur: 100, ombre: 0, saisies: {}, vus: [], dociles: 0, fin: false,
       base: dossier(location.pathname) };
   }
   const sauver = () => ecrire('sessionStorage', CLE_FIL, fil);
@@ -114,20 +117,26 @@
 
   /* Lemme du crépuscule : la nuit ne tombe pas, elle s'accumule. */
   function lemmeDuCrepuscule() {
-    const n = Math.pow((100 - fil.humeur) / 100, 1.15);
-    document.documentElement.style.setProperty('--crepuscule', n.toFixed(4));
+    document.documentElement.style.setProperty('--crepuscule', (fil.ombre || 0).toFixed(4));
+  }
+
+  /* L'humeur bouge à chaque geste ; l'ombre, elle, ne bouge qu'en changeant
+     de page, d'au plus OMBRE_PAR_PAGE, vers (100 − humeur) / 100. */
+  function suivreLHumeur() {
+    const cible = (100 - fil.humeur) / 100;
+    const ombre = fil.ombre || 0;
+    fil.ombre = Math.max(0, Math.min(1, ombre + Math.max(-OMBRE_PAR_PAGE, Math.min(OMBRE_PAR_PAGE, cible - ombre))));
+    if (fil.ombre >= 0.999) fil.fin = true;
   }
 
   function moduler(delta) {
     if (fil.fin) return;
     fil.humeur = Math.max(0, Math.min(100, fil.humeur + delta));
-    lemmeDuCrepuscule();
-    if (fil.humeur <= 0) { fil.fin = true; sauver(); laNuit(); return; }
     sauver();
   }
 
   /* Le palier règle la clarté des intitulés : 0 (limpide) à 6 (muet). */
-  const palier = () => Math.min(6, Math.floor((100 - fil.humeur) / 14));
+  const palier = () => Math.min(6, Math.floor((fil.ombre || 0) * 7));
 
   function estomper(texte, t) {
     if (t <= 2) return texte;
@@ -201,8 +210,8 @@
     p.boutons = chap.boutons.map(b => Object.assign({}, b, { couleur: b.couleur || tirer(rng, couleurs) }));
     if (pas > 3 && rng() < 0.5) p.boutons = melanger(rng, p.boutons);
 
-    /* Le ragebait gagne du terrain avec le temps et avec l'humeur. */
-    const ragebait = Math.min(0.75, 0.08 + pas * 0.012 + (100 - fil.humeur) * 0.004);
+    /* Le ragebait gagne du terrain avec le temps. */
+    const ragebait = Math.min(0.75, 0.08 + pas * 0.012);
 
     if (chap.consigne) {
       p.consigne = chap.consigne;
@@ -392,7 +401,7 @@
   function juger(a) {
     const verdict = page.spec.consigne.verifier ? page.spec.consigne.verifier(a) : true;
     if (verdict === null) moduler(-COUTS.contradiction);
-    else if (verdict) { moduler(Math.max(0.25, 2.2 * Math.pow(0.94, fil.dociles))); fil.dociles += 1; }
+    else if (verdict) { moduler(Math.max(1, 2 * Math.pow(0.97, fil.dociles))); fil.dociles += 1; }
     else moduler(-COUTS.desobeissance);
 
     const fausses = Object.entries(a.champs).filter(([nom, c]) => nom !== 'recopie' && c.valeur && !c.valide).length;
@@ -413,6 +422,9 @@
   function avancer(ambiance, mode) {
     if (fil.fin) { laNuit(); return; }
     fil.pas += 1;
+    suivreLHumeur();
+    if (fil.fin) { sauver(); laNuit(); return; }
+    lemmeDuCrepuscule();
     const p = theoremeDeConstruction(fil.pas, ambiance);
     fil.vus.push({ c: p.chapitre, t: p.titre });
     if (fil.vus.length > 30) fil.vus.shift();

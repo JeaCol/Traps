@@ -39,7 +39,7 @@
   try {
     var f = JSON.parse(sessionStorage.getItem('lab.fil'));
     if (f) {
-      document.documentElement.style.setProperty('--crepuscule', Math.pow((100 - f.humeur) / 100, 1.15).toFixed(4));
+      document.documentElement.style.setProperty('--crepuscule', (f.ombre || 0).toFixed(4));
       if (f.fin) document.documentElement.className = 'nuit';
       else if (f.pas > 0) document.documentElement.className = 'en-route';
     }
